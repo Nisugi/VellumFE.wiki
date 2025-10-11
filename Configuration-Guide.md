@@ -1,6 +1,6 @@
 # Configuration Guide
 
-This guide covers all configuration options for profanity-rs, including the config file structure, window definitions, colors, presets, highlights, and keybinds.
+This guide covers all configuration options for vellum-fe, including the config file structure, window definitions, colors, presets, highlights, and keybinds.
 
 ## Table of Contents
 
@@ -20,15 +20,15 @@ This guide covers all configuration options for profanity-rs, including the conf
 
 ### Location
 
-**Main Config:** `~/.profanity-rs/config.toml`
-**Layouts:** `~/.profanity-rs/layouts/<name>.toml`
-**Debug Logs:** `~/.profanity-rs/debug.log`
+**Main Config:** `~/.vellum-fe/config.toml`
+**Layouts:** `~/.vellum-fe/layouts/<name>.toml`
+**Debug Logs:** `~/.vellum-fe/debug.log`
 
 On Windows, `~` expands to your user directory (e.g., `C:\Users\YourName`)
 
 ### First Run
 
-On first launch, profanity-rs creates a default `config.toml` with sensible defaults. You can edit this file with any text editor.
+On first launch, vellum-fe creates a default `config.toml` with sensible defaults. You can edit this file with any text editor.
 
 ### Reloading Configuration
 
@@ -166,196 +166,35 @@ fg = "#00ff00"
 
 ## Highlights
 
-Highlights apply custom colors and styles to text matching specific patterns. The highlight system supports both regex patterns and ultra-fast literal string matching using the Aho-Corasick algorithm.
+**Note:** Highlighting is not yet fully implemented. This section describes the planned configuration format.
 
-### Basic Examples
+Highlights apply custom colors and styles to text matching specific patterns.
 
 ```toml
-# Partial line highlight - only matched text gets colored
 [[highlights]]
-pattern = "You swing.*"
-fg = "#ff0000"
+pattern = "^You.*"
+fg = "#ffff00"
 bold = true
-color_entire_line = false
 
-# Whole line highlight - entire line gets background color
 [[highlights]]
-pattern = ".*dies.*"
-fg = "#ffffff"
-bg = "#8b0000"
-bold = true
-color_entire_line = true
+pattern = "\\d+ silver"
+fg = "#c0c0c0"
 
-# Fast literal matching for many names (Aho-Corasick)
 [[highlights]]
-pattern = "Alice|Bob|Charlie|Gandalf|Merlin"
-fg = "#ff00ff"
-bold = true
-fast_parse = true
-color_entire_line = false
+pattern = "\\[.*?\\]"
+fg = "#00ffff"
 ```
 
-### Options
+### Options (Planned)
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `pattern` | string | Required | Regex pattern to match (or pipe-separated literals if `fast_parse = true`) |
-| `fg` | string | - | Foreground (text) color in hex format `#RRGGBB` |
-| `bg` | string | - | Background color in hex format `#RRGGBB` |
+| `pattern` | string | Required | Regex pattern to match |
+| `fg` | string | - | Foreground color |
+| `bg` | string | - | Background color |
 | `bold` | boolean | false | Apply bold styling |
-| `color_entire_line` | boolean | false | If true, color entire line; if false, only matched text |
-| `fast_parse` | boolean | false | Use Aho-Corasick for ultra-fast literal matching (split pattern on `\|`) |
-
-### How Highlights Work
-
-#### Partial Line Highlights (`color_entire_line = false`)
-
-- Only the matched text gets highlighted
-- Custom highlights override **all** existing colors (links, monsterbold, presets)
-- Multiple partial highlights can apply to the same line
-- Spans are automatically split at highlight boundaries
-
-**Priority (highest to lowest):**
-1. Custom highlights (override everything)
-2. Monsterbold colors
-3. Link colors
-4. Normal text colors
-
-#### Whole Line Highlights (`color_entire_line = true`)
-
-- The entire line gets the highlight color
-- Links and monsterbold **preserve** their colors (they stay on top)
-- Only the first matching whole-line highlight applies
-- Useful for drawing attention to important lines while keeping game info visible
-
-**Priority (highest to lowest):**
-1. Monsterbold colors (always visible)
-2. Link colors (always visible)
-3. Custom highlight (applied as base to entire line)
-
-### Performance: fast_parse
-
-When `fast_parse = true`, the pattern is split on `|` and uses the Aho-Corasick algorithm for matching:
-
-- **Without fast_parse:** 400 patterns = ~400µs per line (sequential regex matching)
-- **With fast_parse:** 400 patterns = ~10µs per line (40x faster!)
-
-**Use fast_parse when:**
-- Highlighting many player/monster names
-- Highlighting multiple literal strings (not complex regex)
-- Performance matters (high text throughput)
-
-**Example with 100 player names:**
-```toml
-[[highlights]]
-pattern = "Alice|Bob|Charlie|David|Eve|Frank|Gandalf|... (100 names)"
-fg = "#ff00ff"
-bold = true
-fast_parse = true
-color_entire_line = false
-```
-
-### Complete Examples
-
-#### Combat Highlights
-
-```toml
-# Your attacks in red
-[[highlights]]
-pattern = "You (swing|thrust|slash|jab|feint)"
-fg = "#ff0000"
-bold = true
-fast_parse = false
-color_entire_line = false
-
-# Damage numbers in yellow
-[[highlights]]
-pattern = '\d+ points? of damage'
-fg = "#ffff00"
-bold = true
-fast_parse = false
-color_entire_line = false
-
-# Critical hits - entire line with red background
-[[highlights]]
-pattern = ".*(critical|severed|shattered).*"
-fg = "#ffffff"
-bg = "#ff0000"
-bold = true
-fast_parse = false
-color_entire_line = true
-```
-
-#### Player/Monster Names
-
-```toml
-# Group members in cyan (fast matching)
-[[highlights]]
-pattern = "Alice|Bob|Charlie|Gandalf"
-fg = "#00ffff"
-bold = true
-fast_parse = true
-color_entire_line = false
-
-# Enemy creatures in red (fast matching)
-[[highlights]]
-pattern = "troll|orc|goblin|bandit|thief"
-fg = "#ff0000"
-bold = true
-fast_parse = true
-color_entire_line = false
-```
-
-#### Loot and Currency
-
-```toml
-# Silver/coin mentions - green background on entire line
-[[highlights]]
-pattern = ".*(silver|coins?|gems?).*"
-fg = "#000000"
-bg = "#00aa00"
-bold = false
-fast_parse = false
-color_entire_line = true
-
-# Rare item names (fast literal matching)
-[[highlights]]
-pattern = "broadsword|longsword|shield|armor"
-fg = "#ffd700"
-bold = true
-fast_parse = true
-color_entire_line = false
-```
-
-#### Death and Danger
-
-```toml
-# Death messages - white on red background
-[[highlights]]
-pattern = ".*dies.*"
-fg = "#ffffff"
-bg = "#8b0000"
-bold = true
-fast_parse = false
-color_entire_line = true
-
-# Injury warnings - yellow background
-[[highlights]]
-pattern = ".*(bleeding|wounded|injured).*"
-fg = "#000000"
-bg = "#ffaa00"
-bold = true
-fast_parse = false
-color_entire_line = true
-```
-
-### Tips
-
-- **Test patterns:** Use `.setprogress` and manual text to test highlight patterns before connecting
-- **Regex vs Literals:** Use regex for complex patterns, `fast_parse` for many simple strings
-- **Whole line backgrounds:** Great for making important events stand out visually
-- **Priority aware:** Partial highlights override everything; whole-line highlights respect links/monsterbold
-- **Performance:** With 100+ highlights using `fast_parse`, the system easily handles 500+ lines/sec
+| `underline` | boolean | false | Apply underline |
+| `priority` | integer | 0 | Priority for overlapping highlights (higher = wins) |
 
 ---
 
@@ -628,7 +467,7 @@ title = "Active Effects"
 
 ## Color Format Reference
 
-All colors in profanity-rs use hexadecimal RGB format.
+All colors in vellum-fe use hexadecimal RGB format.
 
 ### Format
 
