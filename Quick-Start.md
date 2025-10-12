@@ -18,6 +18,8 @@ C:\Ruby4Lich5\3.4.5\bin\rubyw.exe C:\Ruby4Lich5\Lich5\lich.rbw --login Character
 ruby ~/lich5/lich.rbw --login CharacterName --gemstone --without-frontend --detachable-client=8000
 ```
 
+**Important:** Wait 5-10 seconds after launching Lich before starting vellum-fe.
+
 ## Step 2: Launch vellum-fe
 
 ```bash
@@ -64,7 +66,7 @@ Each window appears at position (0,0) by default. Move them around with your mou
 Once you have windows positioned how you like:
 
 ```
-.savelayout <character name>
+.savelayout default
 ```
 
 This saves your layout to `~/.vellum-fe/layouts/default.toml`.
@@ -135,10 +137,10 @@ Use `.templates` to see the full list.
 
 ## Next Steps
 
-- **[Window Management](Window-Management.md)** - Learn all window operations
-- **[Widget Reference](Widget-Reference.md)** - Explore all 40+ widgets
-- **[Commands Reference](Commands-Reference.md)** - Complete command list
-- **[Configuration Guide](Configuration-Guide.md)** - Customize your setup
+- **[Window Management](https://github.com/Nisugi/VellumFE/wiki/Window-Management)** - Learn all window operations
+- **[Widget Reference](https://github.com/Nisugi/VellumFE/wiki/Widget-Reference)** - Explore all 40+ widgets
+- **[Commands Reference](https://github.com/Nisugi/VellumFE/wiki/Commands-Reference)** - Complete command list
+- **[Configuration Guide](https://github.com/Nisugi/VellumFE/wiki/Configuration-Guide)** - Customize your setup
 
 ## Troubleshooting
 
@@ -156,8 +158,8 @@ Use `.templates` to see the full list.
 - Use `.windows` to list active windows
 - Windows might be off-screen - try resizing terminal
 
-See [Troubleshooting Guide](Troubleshooting.md) for more help.
+See [Troubleshooting Guide](https://github.com/Nisugi/VellumFE/wiki/Troubleshooting) for more help.
 
 ---
 
-← [Installation](Installation.md) | [Window Management](Window-Management.md) →
+← [Installation](https://github.com/Nisugi/VellumFE/wiki/Installation) | [Window Management](https://github.com/Nisugi/VellumFE/wiki/Window-Management) →
