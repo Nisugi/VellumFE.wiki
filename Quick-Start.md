@@ -64,7 +64,7 @@ Each window appears at position (0,0) by default. Move them around with your mou
 Once you have windows positioned how you like:
 
 ```
-.savelayout default
+.savelayout <character name>
 ```
 
 This saves your layout to `~/.vellum-fe/layouts/default.toml`.
