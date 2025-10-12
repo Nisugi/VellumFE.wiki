@@ -18,8 +18,6 @@ C:\Ruby4Lich5\3.4.5\bin\rubyw.exe C:\Ruby4Lich5\Lich5\lich.rbw --login Character
 ruby ~/lich5/lich.rbw --login CharacterName --gemstone --without-frontend --detachable-client=8000
 ```
 
-**Important:** Wait 5-10 seconds after launching Lich before starting vellum-fe.
-
 ## Step 2: Launch vellum-fe
 
 ```bash
